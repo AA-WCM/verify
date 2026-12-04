@@ -1,0 +1,132 @@
+<!-- test --><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تأیید اصالت برگه‌ی BituCalc</title>
+<style>
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#f3f1ea;--ink:#13231a;--muted:#857f6e;--green:#2e6a12;--greenbg:#e2ede4;--hero:#13301f;--gold:#c9972b;--red:#a4452f;--redbg:#fbe9e4;--line:#e7e2d4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,system-ui,Tahoma,sans-serif;line-height:1.7}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+.brand{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
+.brand svg{flex:none}
+.brand b{font-size:19px;letter-spacing:.2px}
+.brand b span{color:var(--gold)}
+.brand small{display:block;color:var(--muted);font-size:12px;margin-top:-2px}
+.status{border-radius:16px;padding:18px;display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.status .ico{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:700;color:#fff}
+.status h1{font-size:18px;margin:0}
+.status p{margin:2px 0 0;font-size:13px}
+.ok{background:var(--hero);color:#fff}.ok .ico{background:#2e7d50}.ok p{color:#a8c3b2}
+.bad{background:var(--redbg);color:var(--red)}.bad .ico{background:var(--red)}
+.wait{background:#fff;color:var(--muted)}.wait .ico{background:#cfc9b8}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(40,52,40,.08);padding:6px 18px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .k{color:var(--muted);font-size:13px;flex:none}
+.row .v{font-weight:700;text-align:left;word-break:break-word}
+.amount .v{font-size:19px}
+.amount .v small{font-size:12px;font-weight:400;color:var(--muted);margin-right:4px}
+.pill{display:inline-block;border-radius:99px;padding:1px 12px;font-size:13px}
+.pill.p{background:#f5ecd8;color:#7a4a0a}.pill.f{background:var(--greenbg);color:var(--green)}
+.note{font-size:12.5px;color:var(--muted);background:#fff8ea;border:1px solid #f0d9a9;border-radius:12px;padding:10px 14px}
+.note b{color:#7a4a0a}
+.foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:18px}
+.hide{display:none}
+.untrusted{opacity:.5;text-decoration:line-through;text-decoration-color:rgba(164,69,47,.6)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6b46"/><stop offset="1" stop-color="#0f2a1b"/></linearGradient><linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c35a"/><stop offset="1" stop-color="#b8841f"/></linearGradient></defs><rect width="44" height="44" rx="11" fill="url(#g)"/><path d="M22 7C22 7 11 20 11 27a11 11 0 0 0 22 0C33 20 22 7 22 7z" fill="url(#d)"/><text x="22" y="33" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="14" fill="#13301f">B</text></svg><div><b>Bitu<span>Calc</span></b><small>محاسبه‌ی مابه‌التفاوت بهای قیر</small></div></div>
+
+  <div id="status" class="status wait"><div class="ico">…</div><div><h1>در حال بررسی…</h1><p>امضای دیجیتال برگه روی همین گوشی بررسی می‌شود.</p></div></div>
+
+  <div id="data" class="card hide">
+    <div class="row"><span class="k">عنوان پروژه</span><span class="v" id="f-title"></span></div>
+    <div class="row"><span class="k">شماره‌ی قرارداد</span><span class="v" id="f-no"></span></div>
+    <div class="row"><span class="k">تاریخ قرارداد</span><span class="v" id="f-date"></span></div>
+    <div class="row amount"><span class="k">مبلغ نهایی مابه‌التفاوت بهای قیر</span><span class="v" id="f-bpd"></span></div>
+    <div class="row amount"><span class="k">مبلغ نهایی فرم کسر بهای قیر</span><span class="v" id="f-ded"></span></div>
+    <div class="row"><span class="k">وضعیت گزارش</span><span class="v" id="f-st"></span></div>
+    <div class="row"><span class="k">تاریخ صدور</span><span class="v" id="f-iss"></span></div>
+  </div>
+
+  <div id="hint" class="note hide"><b>مقایسه کنید:</b> این صفحه فقط نشان می‌دهد این اطلاعات را نرم‌افزار BituCalc صادر کرده است. اعداد بالا را با اعداد برگه‌ی چاپی یکی‌یکی مقایسه کنید؛ اگر فرق داشتند، برگه دستکاری شده است.</div>
+
+  <div class="foot">هیچ اطلاعاتی از این صفحه به جایی ارسال یا ذخیره نمی‌شود؛ بررسی کاملاً روی دستگاه شما انجام می‌شود.</div>
+</div>
+<script>
+"use strict";
+var PUBLIC_KEY_B64 = "BKHcZ2LxKjUxwaxoKZmeV3Q5joO8gIhPPsGaNbV5+Y+2yMEGJxxytT6/5krPoQB27NTgBD1wG4e2yL1YW7KEB3M=";
+var FA = "۰۱۲۳۴۵۶۷۸۹";
+function fa(s){ return String(s).replace(/[0-9]/g, function(d){ return FA[+d]; }); }
+function money(s){
+  if (s === "NA") return '<small style="margin:0;font-size:12.5px;line-height:1.6;display:inline-block">نامشخص (قیمت بعضی ماه‌ها هنوز اعلام نشده)</small>';
+  if (s === "") return "—";
+  var neg = s.charAt(0) === "-"; if (neg) s = s.slice(1);
+  var t = s.replace(/\B(?=(\d{3})+(?!\d))/g, "٬");
+  return (neg ? "منفی " : "") + fa(t) + '<small>ریال</small>';
+}
+function b64urlToBytes(s){
+  s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "=";
+  var bin = atob(s), out = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function setStatus(kind, title, text, icon){
+  var el = document.getElementById("status");
+  el.className = "status " + kind;
+  el.innerHTML = '<div class="ico">' + icon + '</div><div><h1>' + title + '</h1><p>' + text + '</p></div>';
+}
+function show(f){
+  document.getElementById("f-title").textContent = f[7] || "—";
+  document.getElementById("f-no").textContent = fa(f[1] || "—");
+  document.getElementById("f-date").textContent = fa(f[2] || "—");
+  document.getElementById("f-bpd").innerHTML = money(f[3] || "");
+  document.getElementById("f-ded").innerHTML = money(f[4] || "");
+  document.getElementById("f-st").innerHTML = f[5] === "F" ? '<span class="pill f">قطعی</span>' : '<span class="pill p">موقت</span>';
+  document.getElementById("f-iss").textContent = fa(f[6] || "—");
+  document.getElementById("data").classList.remove("hide");
+}
+(async function(){
+  var token = decodeURIComponent((location.hash || "").slice(1));
+  if (!token){
+    setStatus("wait", "برگه‌ای برای بررسی نیست", "کد QR پایین برگه‌ی مابه‌التفاوت یا فرم کسر بهای قیر را با دوربین گوشی اسکن کنید.", "؟");
+    return;
+  }
+  var all, msg, sig, fields;
+  try {
+    all = b64urlToBytes(token);
+    if (all.length < 70) throw 0;
+    msg = all.slice(0, all.length - 64); sig = all.slice(all.length - 64);
+    fields = new TextDecoder("utf-8").decode(msg).split("|");
+    if (fields[0] !== "Q1") throw 0;
+  } catch (e) {
+    setStatus("bad", "این کد QR معتبر نیست", "محتوای کد خوانا نیست یا متعلق به BituCalc نیست.", "✕");
+    return;
+  }
+  var okSig = null;
+  try {
+    var key = await crypto.subtle.importKey("raw", b64urlToBytes(PUBLIC_KEY_B64.replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")),
+                                            {name: "ECDSA", namedCurve: "P-256"}, false, ["verify"]);
+    okSig = await crypto.subtle.verify({name: "ECDSA", hash: "SHA-256"}, key, sig, msg);
+  } catch (e) { okSig = null; }
+  show(fields);
+  if (okSig === true){
+    setStatus("ok", "اصالت برگه تأیید شد", "این اطلاعات را نرم‌افزار BituCalc صادر و امضا کرده و پس از آن تغییری نکرده است.", "✓");
+    document.getElementById("hint").classList.remove("hide");
+  } else if (okSig === false){
+    document.getElementById("data").classList.add("untrusted");
+    setStatus("bad", "اصالت برگه تأیید نشد", "امضای دیجیتال با اطلاعات نمی‌خواند؛ این اطلاعات دستکاری شده یا ساختگی است. به اعداد زیر اعتماد نکنید.", "✕");
+  } else {
+    setStatus("wait", "بررسی امضا در این مرورگر ممکن نشد", "صفحه را با مرورگر به‌روز (Chrome، Safari یا Firefox) باز کنید. اطلاعات زیر هنوز تأیید نشده‌اند.", "!");
+  }
+})();
+</script>
+</body>
+</html>
